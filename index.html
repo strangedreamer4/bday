@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Candy ♡</title>
+<style>
+:root{--pink:#ff79dc;--violet:#bd72ff;--glass:rgba(25,12,48,.78);--line:rgba(236,133,255,.55)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#09051b;color:#fff0ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+.bg{position:fixed;inset:0;background:linear-gradient(90deg,rgba(8,3,24,.2),rgba(8,3,24,.4)),url('birthday-art.png') center/cover no-repeat;z-index:-2}
+.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,4,25,.45),rgba(9,4,25,.2) 45%,rgba(9,4,25,.88))}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:rgba(12,5,29,.78);backdrop-filter:blur(14px);border-bottom:1px solid #a54fbd55}
+.brand{font-size:1.2rem;color:#ff9be9;font-weight:800;letter-spacing:.4px}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#f8d8ff;text-decoration:none;font-size:.9rem}nav a:hover{color:var(--pink)}
+main{max-width:1150px;margin:auto;padding:42px 22px 70px}.hero{text-align:center;padding:36px 12px 30px}.eyebrow{color:#ffc1f3;letter-spacing:4px;text-transform:uppercase;font-size:.78rem}.hero h1{font-size:clamp(2.7rem,8vw,5.8rem);line-height:1.02;margin:14px 0;color:#ff9be9;text-shadow:0 0 28px #e64bdc}.hero p{font-size:1.1rem;color:#ffe2fb}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.panel{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 10px 45px #0008,0 0 22px #a833d322;backdrop-filter:blur(12px)}.panel h2{margin:0 0 12px;color:#ffb2ee;font-size:1.2rem}.muted{color:#e6c6ed;font-size:.92rem}
+button,.upload{border:1px solid #e78bff88;background:linear-gradient(135deg,#a84be0,#f15fc5);color:white;padding:11px 17px;border-radius:999px;font-weight:700;cursor:pointer;box-shadow:0 4px 18px #c54ad755;transition:.2s}button:hover,.upload:hover{transform:translateY(-2px);filter:brightness(1.12)}button.secondary{background:#ffffff12}.songrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.disc{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle,#ffe6fb 0 8%,#e55dcc 10% 30%,#28103e 32% 58%,#ff8bdd 60%);box-shadow:0 0 24px #ef75e7;animation:spin 8s linear infinite;animation-play-state:paused}.disc.playing{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}input[type=file]{display:none}.upload{display:inline-block}
+.gift{font-size:5rem;text-align:center;cursor:pointer;filter:drop-shadow(0 0 18px #ff72db);animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}.hidden{display:none}.reveal{padding:14px;border-radius:15px;background:#ff8add18;border:1px dashed #ff9be9;margin-top:12px;line-height:1.6}
+.reasons{display:flex;flex-wrap:wrap;gap:9px}.reason{background:#ffffff12;border:1px solid #e78bff66;border-radius:30px;padding:9px 13px;font-size:.9rem}
+.funbuttons{display:flex;gap:9px;flex-wrap:wrap}.score{color:#ffb6ed;font-weight:800}.gamearea{height:140px;position:relative;overflow:hidden;border-radius:15px;background:#130a2d;border:1px solid #9f59c755;margin-top:12px}.heart{position:absolute;font-size:27px;cursor:pointer;user-select:none;animation:fall 3s linear forwards}@keyframes fall{from{top:-35px}to{top:160px}}
+footer{text-align:center;padding:24px;color:#ffc1ef;background:#080313d9;border-top:1px solid #b95bc455}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#29103f;border:1px solid var(--pink);padding:12px 18px;border-radius:18px;z-index:10;box-shadow:0 0 25px #d34bcb66;max-width:90%;text-align:center}
+@media(max-width:760px){header{align-items:flex-start;gap:10px;flex-direction:column}nav{gap:12px}.grid{grid-template-columns:1fr}main{padding:24px 14px 45px}.hero{padding-top:28px}.panel{padding:18px}}
+</style></head>
+<body><div class="bg"></div>
+<header><div class="brand">♡ For My Candy</div><nav><a href="#home">Home</a><a href="#surprise">Surprise</a><a href="#reasons">Reasons</a><a href="#fun">Fun zone</a></nav></header>
+<main id="home">
+<section class="hero"><div class="eyebrow">A little universe made just for you</div><h1>Happy Birthday,<br>Bhargavi! ♡</h1><p>Another year, another reason for me to love you more.</p></section>
+<div class="grid">
+<section class="panel"><h2>♫ Our Special Song</h2><div class="songrow"><div class="disc" id="disc"></div><div><strong id="songname">A little song just for you ♡</strong><div class="muted" id="songstatus">Add the song you made for her</div></div></div><p><label class="upload" for="songfile">Choose your song ♫</label><input id="songfile" type="file" accept="audio/*"></p><audio id="audio" controls style="width:100%;display:none"></audio><p class="muted">Your song stays on this device; choose your audio file to add it.</p></section>
+<section class="panel" id="surprise"><h2>🎁 Open your birthday gift!</h2><p class="muted">Tap the gift. No peeking before the birthday magic!</p><div class="gift" id="gift" role="button" tabindex="0" aria-label="Open birthday gift">🎁</div><div class="reveal hidden" id="giftmessage">Surprise, my favourite human! 💗 If I could wrap up every hug, every laugh and every little moment with you, I'd send them all to Bangalore. Until I can hold you, here's all my love from Kollam. I love you 3000!</div></section>
+<section class="panel" id="reasons"><h2>⭐ Reasons I'm lucky to have you</h2><div class="reasons" id="reasonslist"><span class="reason">Your cute smile ♡</span><span class="reason">Your beautiful voice ♡</span><span class="reason">Your love for anime</span><span class="reason">The way you sing 🎶</span><span class="reason">Your goofy side</span><span class="reason">Your kind heart</span><span class="reason">You make me smile</span><span class="reason">Your little habits</span><span class="reason">Your hugs (soon!)</span><span class="reason">Simply because you're you ♡</span></div><p><button class="secondary" id="more">Show me another reason</button></p></section>
+<section class="panel" id="fun"><h2>🎮 Our little fun zone</h2><p class="muted">A tiny game, made for my favourite girl.</p><div class="funbuttons"><button id="catch">Catch the hearts 💗</button><button class="secondary" id="guess">Guess my heart</button><button class="secondary" id="surprisebtn">Surprise me ✨</button></div><p class="score" id="score">Hearts caught: 0</p><div class="gamearea" id="gamearea"><div class="muted" style="padding:15px">Press “Catch the hearts” and tap the falling hearts!</div></div></section>
+</div>
+<section class="panel" style="margin-top:18px;text-align:center"><h2>Across the distance ♡</h2><p>I'm in Kollam, you're in Bangalore… but my favourite place is still wherever you are.</p><p style="font-size:1.35rem;color:#ff9be9">I love you 3000, Bhargavi. ♡</p><button id="hug">Send a virtual hug 🤗</button></section>
+</main><footer>Made with ♡ for you, always. &nbsp; | &nbsp; Your boy, cheering for you from Kollam.</footer>
+<script>
+const $=id=>document.getElementById(id);
+function toast(msg){let t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+function openGift(){ $('giftmessage').classList.remove('hidden');$('gift').textContent='💝';toast('A birthday hug is on its way! ♡');}
+$('gift').onclick=openGift;$('gift').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}}
+$('songfile').onchange=e=>{let f=e.target.files[0];if(!f)return;$('audio').src=URL.createObjectURL(f);$('audio').style.display='block';$('songname').textContent=f.name;$('songstatus').textContent='Your song is ready — press play ♡';};
+$('audio').onplay=()=> $('disc').classList.add('playing');$('audio').onpause=()=> $('disc').classList.remove('playing');
+const extra=['The way you get excited about your favourite anime ✨','Your voice is my favourite notification 🎶','Even ordinary days feel special with you','Your laugh makes my whole day','The future I imagine with you ♡'];let ri=0;
+$('more').onclick=()=>{let s=document.createElement('span');s.className='reason';s.textContent=extra[ri++%extra.length];$('reasonslist').append(s);};
+$('guess').onclick=()=>toast('Easy question: who has my whole heart? YOU, Bhargavi! 💗');
+$('surprisebtn').onclick=()=>{let msgs=['If I had a star for every time I thought of you, the sky would be full. ✨','Your voice could make even my worst day softer. 🎶','One day, no screens or distance — just us. ♡','You are my favourite plot twist. Anime-level destiny!'];toast(msgs[Math.floor(Math.random()*msgs.length)])};
+$('hug').onclick=()=>toast('Sending the biggest squeeze from Kollam to Bangalore! 🤗💗');
+let score=0,playing=false,spawnTimer;
+$('catch').onclick=()=>{if(playing)return;playing=true;score=0;$('score').textContent='Hearts caught: 0';$('gamearea').innerHTML='';toast('Quick! Catch as many hearts as you can for 12 seconds!');spawnTimer=setInterval(()=>{let h=document.createElement('span');h.className='heart';h.textContent=['💗','💖','💕'][Math.floor(Math.random()*3)];h.style.left=Math.random()*90+'%';$('gamearea').append(h);h.onclick=()=>{score++;$('score').textContent='Hearts caught: '+score;h.remove()};setTimeout(()=>h.remove(),3000)},420);setTimeout(()=>{clearInterval(spawnTimer);playing=false;toast('You caught '+score+' hearts! Each one is a kiss from me. 😘')},12000)};
+</script></body></html>
